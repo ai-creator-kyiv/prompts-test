@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI CREATOR</title>
+<style>
+body{background:#faf5eb;color:#702b3b;font-family:Georgia,serif;padding:24px;max-width:600px;margin:auto}h1{text-align:center}textarea{width:100%;height:160px;box-sizing:border-box;padding:15px;border:1px solid #c5a36b;border-radius:12px;font-size:17px}button{width:100%;padding:16px;margin-top:16px;background:#702b3b;color:white;border:0;border-radius:12px;font-size:18px}footer{text-align:center;margin-top:30px;color:#967543}
+</style>
+</head>
+<body>
+<h1>AI CREATOR</h1>
+<h2>Тест копіювання промпту</h2>
+<textarea id="prompt" readonly>Створи короткий 3D-мультфільм у вертикальному форматі 9:16 з двома персонажами та несподіваним фіналом.</textarea>
+<button onclick="copyPrompt()">Скопіювати промпт</button>
+<p id="status"></p>
+<footer>© @ai_creator_kyiv</footer>
+<script>
+async function copyPrompt(){try{await navigator.clipboard.writeText(document.getElementById("prompt").value);document.getElementById("status").textContent="Промпт скопійовано!"}catch(e){document.getElementById("status").textContent="Не вдалося скопіювати. Виділи текст вручну."}}
+</script>
+</body>
+</html>
